@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10151d">
+<title>Rich Life: Business Empire</title>
+<style>
+:root{--bg:#0c1118;--panel:#151e29;--panel2:#1c2937;--gold:#f4c45e;--green:#6ee7a0;--muted:#9aabba;--white:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#26394a 0,#0c1118 48%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:16px 14px 92px}.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 18px}.brand{font-weight:900;letter-spacing:.8px;font-size:16px}.brand span{color:var(--gold)}.rank{font-size:11px;color:var(--gold);border:1px solid #80652d;padding:6px 10px;border-radius:30px;background:#382d18}
+.hero{background:linear-gradient(145deg,#253b4a,#182634 55%,#202a35);border:1px solid #354858;border-radius:24px;padding:20px;box-shadow:0 18px 45px #0005;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#f4c45e12;right:-65px;top:-65px}
+.eyebrow{font-size:11px;letter-spacing:1.6px;color:#b7c5d1;text-transform:uppercase}.money{font-size:clamp(32px,9vw,46px);font-weight:900;letter-spacing:-1.5px;margin:7px 0 0}.income{color:var(--green);font-size:13px;margin-top:2px}.tapwrap{display:flex;justify-content:center;padding:24px 0 14px}
+.tap{width:172px;height:172px;border-radius:50%;border:7px solid #f5d98b;background:radial-gradient(circle at 35% 25%,#ffe9a4,#d99d35 55%,#8b5b1c);box-shadow:0 0 0 10px #f4c45e17,0 15px 35px #0008,inset 0 4px 12px #fff8;color:#39250b;font-size:50px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .08s}
+.tap:active{transform:scale(.94)}.tap small{display:block;font-size:11px;font-weight:900;letter-spacing:1px;margin-top:-34px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:#121b25;border:1px solid #273543;border-radius:15px;padding:12px 10px}.stat b{display:block;font-size:17px}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.tabs{display:flex;gap:7px;margin:18px 0 13px;position:sticky;top:0;padding:8px 0;background:#0c1118ed;z-index:4}.tab{flex:1;border:1px solid #293746;background:#151e29;color:#aebbc7;padding:11px 5px;border-radius:12px;font-weight:750;font-size:12px}.tab.active{background:#f4c45e;color:#241a08;border-color:#f4c45e}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.section-head h2{font-size:18px;margin:0}.section-head small{color:var(--muted)}
+.item{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#182431,#131c26);border:1px solid #293948;border-radius:17px;padding:13px;margin-bottom:10px}.emoji{width:48px;height:48px;border-radius:14px;background:#263747;display:grid;place-items:center;font-size:26px;flex-shrink:0}.details{flex:1;min-width:0}.details b{display:block;font-size:14px}.details small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.buy{border:0;border-radius:11px;background:var(--gold);color:#2c2009;font-weight:900;padding:10px 11px;min-width:82px;font-size:12px}.buy:disabled{background:#35414d;color:#8795a2}.owned{color:var(--green);font-size:11px;font-weight:800}
+.hidden{display:none!important}.progress{height:7px;border-radius:20px;background:#273442;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#e5aa3f,#ffe18b);width:0}
+.note{color:#8fa0af;text-align:center;font-size:11px;line-height:1.5;margin:20px 10px}.toast{position:fixed;bottom:82px;left:50%;transform:translate(-50%,15px);background:#f4c45e;color:#241a08;padding:10px 16px;border-radius:30px;font-weight:850;font-size:12px;opacity:0;transition:.2s;pointer-events:none;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#111923f2;border-top:1px solid #2a3947;padding:10px max(14px,calc((100vw - 520px)/2)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}.nav div{text-align:center;color:#93a3b2;font-size:10px}.nav strong{display:block;font-size:20px;margin-bottom:2px}.nav .selected{color:var(--gold)}
+.bigempty{text-align:center;padding:35px 20px;color:var(--muted);background:#151e29;border:1px dashed #354657;border-radius:18px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top"><div class="brand">RICH LIFE <span>◆</span> EMPIRE</div><div class="rank" id="rank">STREET HUSTLER</div></div>
+ <div class="hero">
+  <div class="eyebrow">Your available cash</div><div class="money" id="cash">$0</div>
+  <div class="income" id="income">+$0 / second passive income</div>
+  <div class="tapwrap"><button class="tap" id="tap" aria-label="Earn cash">＄<small>TAP TO EARN</small></button></div>
+  <div style="text-align:center;color:#d4c39c;font-size:11px">Every tap earns <b id="tapvalue">$1</b></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="networth">$0</b><span>Net worth</span></div>
+  <div class="stat"><b id="businesscount">0</b><span>Businesses</span></div>
+  <div class="stat"><b id="level">1</b><span>Empire level</span></div>
+ </div>
+ <div class="tabs">
+  <button class="tab active" data-tab="business">Businesses</button>
+  <button class="tab" data-tab="upgrade">Upgrades</button>
+  <button class="tab" data-tab="lifestyle">Lifestyle</button>
+ </div>
+ <section id="business">
+  <div class="section-head"><h2>Build your empire</h2><small>Buy. Grow. Repeat.</small></div>
+  <div id="businesslist"></div>
+ </section>
+ <section id="upgrade" class="hidden">
+  <div class="section-head"><h2>Power up</h2><small>Make every tap count</small></div>
+  <div id="upgradelist"></div>
+ </section>
+ <section id="lifestyle" class="hidden">
+  <div class="section-head"><h2>Live the life</h2><small>Spend your hard-earned cash</small></div>
+  <div id="lifestylelist"></div>
+ </section>
+ <div class="note">Your progress saves automatically on this device. Passive income is collected while the game is open. This is a fictional business simulator; all money is in-game currency.</div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="nav"><div class="selected"><strong>⌂</strong>Empire</div><div><strong>▦</strong>Assets</div><div><strong>♛</strong>Career</div><div><strong>⚙</strong>Settings</div></div>
+<script>
+const businesses=[
+ {id:'lemonade',name:'Lemonade Stand',icon:'🍋',desc:'Your first little money-maker.',cost:35,rate:0.7},
+ {id:'foodcart',name:'Street Food Cart',icon:'🍔',desc:'Feed the neighbourhood.',cost:180,rate:3},
+ {id:'laundry',name:'Laundry Shop',icon:'🧺',desc:'A steady local service.',cost:850,rate:14},
+ {id:'cafe',name:'Corner Café',icon:'☕',desc:'A popular place to hang out.',cost:4200,rate:65},
+ {id:'market',name:'Mini Supermarket',icon:'🛒',desc:'Stock up and sell more.',cost:18000,rate:280},
+ {id:'garage',name:'Auto Garage',icon:'🚘',desc:'Keep the city moving.',cost:85000,rate:1250},
+ {id:'hotel',name:'Boutique Hotel',icon:'🏨',desc:'Welcome guests from everywhere.',cost:420000,rate:6200},
+ {id:'factory',name:'Manufacturing Plant',icon:'🏭',desc:'Produce at an industrial scale.',cost:2200000,rate:32000},
+ {id:'tech',name:'Tech Company',icon:'💻',desc:'Build the next big thing.',cost:12000000,rate:180000},
+ {id:'tower',name:'Skyscraper Group',icon:'🏙️',desc:'Own a piece of the skyline.',cost:85000000,rate:1350000}
+];
+const upgrades=[
+ {id:'tap2',name:'Better hustle',icon:'👟',desc:'Double your cash per tap.',cost:100,mult:2},
+ {id:'tap3',name:'Pro sales skills',icon:'📈',desc:'Triple your cash per tap.',cost:900,mult:3},
+ {id:'tap4',name:'Golden touch',icon:'✨',desc:'Multiply tap earnings by five.',cost:8500,mult:5},
+ {id:'manager',name:'Hire a manager',icon:'🧑‍💼',desc:'Increase all business income by 25%.',cost:12000,rate:1.25},
+ {id:'systems',name:'Smart systems',icon:'⚙️',desc:'Increase all business income by 50%.',cost:95000,rate:1.5},
+ {id:'global',name:'Global expansion',icon:'🌍',desc:'Double all business income.',cost:1200000,rate:2}
+];
+const lifestyle=[
+ {id:'watch',name:'Classic Watch',icon:'⌚',desc:'A little taste of success.',cost:2500},
+ {id:'bike',name:'Sport Motorcycle',icon:'🏍️',desc:'Your first set of wheels.',cost:22000},
+ {id:'car',name:'Luxury Car',icon:'🚗',desc:'Arrive in style.',cost:180000},
+ {id:'house',name:'Modern House',icon:'🏡',desc:'A place to call your own.',cost:950000},
+ {id:'mansion',name:'Private Mansion',icon:'🏰',desc:'A home fit for an empire.',cost:18000000},
+ {id:'jet',name:'Private Jet',icon:'✈️',desc:'The world is your destination.',cost:150000000}
+];
+const fresh=()=>({cash:0,earned:0,taps:0,owned:{},upgrades:[],items:[],last:Date.now()});
+let s;try{s={...fresh(),...JSON.parse(localStorage.getItem('richlife-save')||'{}')}}catch(e){s=fresh()}
+const fmt=n=>{if(n>=1e12)return '$'+(n/1e12).toFixed(2)+'T';if(n>=1e9)return '$'+(n/1e9).toFixed(2)+'B';if(n>=1e6)return '$'+(n/1e6).toFixed(2)+'M';if(n>=1e3)return '$'+(n/1e3).toFixed(1)+'K';return '$'+Math.floor(n).toLocaleString('en-US')};
+function multiplier(){return upgrades.reduce((v,id)=>v*(upgrades.find(x=>x.id===id)?.mult||1),1)}
+function rateMult(){return upgrades.reduce((v,id)=>v*(upgrades.find(x=>x.id===id)?.rate||1),1)}
+function passive(){return businesses.reduce((a,b)=>a+(s.owned[b.id]||0)*b.rate,0)*rateMult()}
+function networth(){return s.cash+businesses.reduce((a,b)=>a+(s.owned[b.id]||0)*b.cost*.6,0)+lifestyle.filter(x=>s.items.includes(x.id)).reduce((a,x)=>a+x.cost,0)}
+function rank(){let n=networth();return n>=1e9?'BILLIONAIRE':n>=1e7?'TYCOON':n>=1e6?'MILLIONAIRE':n>=1e5?'ENTREPRENEUR':n>=1e3?'SMALL BUSINESS OWNER':'STREET HUSTLER'}
+function save(){s.last=Date.now();localStorage.setItem('richlife-save',JSON.stringify(s))}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1300)}
+function render(){
+ document.getElementById('cash').textContent=fmt(s.cash);document.getElementById('income').textContent='+'+fmt(passive())+' / second passive income';
+ document.getElementById('tapvalue').textContent=fmt(multiplier());document.getElementById('networth').textContent=fmt(networth());
+ document.getElementById('businesscount').textContent=businesses.reduce((a,b)=>a+(s.owned[b.id]||0),0);
+ document.getElementById('level').textContent=1+Math.floor(Math.log10(Math.max(1,networth())));document.getElementById('rank').textContent=rank();
+ document.getElementById('businesslist').innerHTML=businesses.map(b=>{let count=s.owned[b.id]||0,cost=Math.floor(b.cost*Math.pow(1.16,count));return `<div class="item"><div class="emoji">${b.icon}</div><div class="details"><b>${b.name} <span class="owned">×${count}</span></b><small>${b.desc}<br>Earns ${fmt(b.rate*rateMult())}/sec each</small></div><button class="buy" ${s.cash<cost?'disabled':''} onclick="buyBusiness('${b.id}')">BUY<br>${fmt(cost)}</button></div>`}).join('');
+ document.getElementById('upgradelist').innerHTML=upgrades.map(u=>{let owned=s.upgrades.includes(u.id);return `<div class="item"><div class="emoji">${u.icon}</div><div class="details"><b>${u.name}</b><small>${u.desc}</small></div><button class="buy" ${owned||s.cash<u.cost?'disabled':''} onclick="buyUpgrade('${u.id}')">${owned?'OWNED':fmt(u.cost)}</button></div>`}).join('');
+ document.getElementById('lifestylelist').innerHTML=lifestyle.map(x=>{let owned=s.items.includes(x.id);return `<div class="item"><div class="emoji">${x.icon}</div><div class="details"><b>${x.name}</b><small>${x.desc}</small></div><button class="buy" ${owned||s.cash<x.cost?'disabled':''} onclick="buyItem('${x.id}')">${owned?'OWNED':fmt(x.cost)}</button></div>`}).join('');
+}
+function earn(n){s.cash+=n;s.earned+=n;save();render()}
+document.getElementById('tap').addEventListener('click',()=>{s.taps++;earn(multiplier())});
+function buyBusiness(id){let b=businesses.find(x=>x.id===id),count=s.owned[id]||0,cost=Math.floor(b.cost*Math.pow(1.16,count));if(s.cash<cost)return;s.cash-=cost;s.owned[id]=count+1;save();render();toast(b.name+' acquired!')}
+function buyUpgrade(id){let u=upgrades.find(x=>x.id===id);if(s.upgrades.includes(id)||s.cash<u.cost)return;s.cash-=u.cost;s.upgrades.push(id);save();render();toast(u.name+' unlocked!')}
+function buyItem(id){let x=lifestyle.find(v=>v.id===id);if(s.items.includes(id)||s.cash<x.cost)return;s.cash-=x.cost;s.items.push(id);save();render();toast(x.name+' purchased!')}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['business','upgrade','lifestyle'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==t.dataset.tab))}));
+setInterval(()=>{let r=passive();if(r>0){s.cash+=r;s.earned+=r;save();render()}},1000);
+setInterval(save,5000);render();
+</script>
+</body></html>
